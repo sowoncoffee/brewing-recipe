@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>브루잉 레시피</title>
+<style>
+:root{--bg:#f8f8fa;--card:#fff;--text:#2b2b2f;--muted:#8a8a96;--line:#e3e3ea;--accent:#7a4b2f;--accent-text:#fff;--accent-soft:#f3e9e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#222226;--text:#f0f0f3;--muted:#9a9aa6;--line:#38383f;--accent:#b97a52;--accent-soft:#3a2c24}}
+:root[data-theme="dark"]{--bg:#17171a;--card:#222226;--text:#f0f0f3;--muted:#9a9aa6;--line:#38383f;--accent:#b97a52;--accent-soft:#3a2c24}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;padding:20px 20px 48px;max-width:560px;margin-inline:auto}
+h1{font-size:20px;margin:8px 0 8px;display:flex;align-items:center;gap:10px}
+h2{font-size:15px;letter-spacing:.06em;color:var(--muted);margin:30px 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+svg.ic{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:12px 20px;font-size:16px;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.field{display:flex;align-items:center;gap:10px}
+input{width:100px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:12px 14px;font-size:18px;font-family:inherit;text-align:center}
+input:focus{outline:2px solid var(--accent)}
+.unit{color:var(--muted);font-size:16px}
+.step{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
+.total{margin-top:10px;font-size:15px;color:var(--accent);font-weight:600}
+.pour{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pour .n{width:64px;color:var(--muted);font-size:15px;display:flex;align-items:center;gap:4px}
+.pour .n svg{width:18px;height:18px}
+.auto{margin-top:4px;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:16px;padding:10px 16px;font-size:14px;font-family:inherit;cursor:pointer}
+.card{margin-top:32px;background:var(--accent-soft);border-radius:18px;padding:18px 16px}
+.card h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
+.tag svg{width:18px;height:18px}
+.lab{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);background:#fff}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pbtn{border:0;border-radius:18px;padding:16px;font-size:17px;font-family:inherit;cursor:pointer;background:var(--accent);color:var(--accent-text)}
+.pbtn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+#saveimg{display:none;width:100%;margin-top:14px;border-radius:16px}
+#savehint{display:none}
+@media print{body>*:not(#labsec){display:none!important}#labsec .btns,#labsec h2,#savehint,#saveimg{display:none!important}body{padding:0;background:#fff}.lab{border:0;border-radius:0;width:100%}@page{margin:8mm}}
+.pour{flex-wrap:wrap}
+.tg{display:flex;gap:6px;margin-left:4px}
+.tb{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:9px 12px;font-size:14px;font-family:inherit;cursor:pointer}
+.tb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.pbtn.ghost{background:none;border:0;color:var(--muted);padding:12px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.lt{font-size:15px;line-height:1.4}
+.lb{display:flex;gap:6px;flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M9 4.5c3 3 0 6 3 7.5s0 5 3 7.5" transform="rotate(0)"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2.5-6.500 6-11z"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol>
+<symbol id="i-kettle" viewBox="0 0 24 24"><path d="M6 10h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M17 12.5c3 0 4-2 4-4.500l-3 1"/><path d="M6 11C4 9 4 7 5 5M10 10V7h2v3"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"/></symbol>
+<symbol id="i-dripper" viewBox="0 0 24 24"><path d="M4 6h16l-5 9H9z"/><path d="M9 15v3h6v-3M9 20h6"/></symbol>
+</defs></svg>
+
+<h1><svg class="ic"><use href="#i-dripper"/></svg>브루잉 레시피</h1>
+
+<h2><svg class="ic"><use href="#i-scale"/></svg>RATIO · 커피 : 물</h2>
+<div class="chips" id="ratio"></div>
+
+<h2><svg class="ic"><use href="#i-bean"/></svg>DOSE · 커피 양</h2>
+<div class="field"><input id="dose" type="number" inputmode="decimal" placeholder="15"><span class="unit">g</span></div>
+<div class="total" id="water"></div>
+
+<h2><svg class="ic"><use href="#i-bean"/></svg>GRIND · 분쇄 크기 (μm)</h2>
+<div class="chips" id="grind"></div>
+
+<h2><svg class="ic"><use href="#i-temp"/></svg>TEMPERATURE · 물 온도</h2>
+<div class="field"><input id="temp" type="number" inputmode="decimal" placeholder="92"><span class="unit">°C</span></div>
+
+<h2><svg class="ic"><use href="#i-kettle"/></svg>POURS · 물 붓는 횟수</h2>
+<div class="field">
+<button class="step" id="minus" aria-label="줄이기">−</button>
+<input id="pours" type="number" inputmode="numeric" placeholder="3">
+<button class="step" id="plus" aria-label="늘리기">+</button>
+<span class="unit">회</span>
+</div>
+
+<div id="pourBox" style="margin-top:16px"></div>
+
+<div class="card" id="card">
+<h3><svg class="ic"><use href="#i-dripper"/></svg>레시피 표</h3>
+<div class="meta" id="meta"></div>
+<table><thead><tr><th>회차</th><th>물 양</th><th>누적</th><th>방식</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+
+<div id="labsec">
+<h2>LABEL · 라벨 미리보기</h2>
+<canvas id="lab" class="lab" width="900" height="1350"></canvas>
+<div class="btns">
+<button class="pbtn" id="save">이미지 저장 (사진 앱)</button>
+<button class="pbtn alt" id="addl">저장 목록에 담기</button>
+<button class="pbtn ghost" id="reset">리셋 (처음부터 다시)</button>
+
+</div>
+<div class="hint" id="savehint">아래 이미지를 길게 눌러 &lsquo;사진에 추가&rsquo;를 선택하세요.</div>
+<img id="saveimg" alt="라벨 이미지">
+</div>
+
+<h2>SAVED · 저장 목록</h2>
+<div id="listBox"></div>
+
+<script>
+var S={ratio:null,grind:null,dose:'',temp:'',pours:0,amt:[],tech:[]};
+var $=function(i){return document.getElementById(i)};
+var ic=function(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'};
+[13,14,15,16,17,18].forEach(function(n){
+  var b=document.createElement('button');b.className='chip';b.textContent='1:'+n;b.dataset.n=n;
+  b.onclick=function(){S.ratio=(S.ratio===n)?null:n;render();};$('ratio').appendChild(b);
+});
+$('dose').oninput=function(){S.dose=this.value;render();};
+$('temp').oninput=function(){S.temp=this.value;render();};
+function setPours(v){v=Math.max(0,Math.min(12,v||0));S.pours=v;S.amt.length=v;S.tech.length=v;for(var i=0;i<v;i++)if(S.amt[i]===undefined)S.amt[i]='';buildPours();render();}
+$('pours').oninput=function(){setPours(parseInt(this.value));};
+$('plus').onclick=function(){$('pours').value=Math.min(12,S.pours+1);setPours(S.pours+1);};
+$('minus').onclick=function(){$('pours').value=Math.max(1,S.pours-1);setPours(Math.max(1,S.pours-1));};
+function total(){var d=parseFloat(S.dose);return(S.ratio&&d>0)?d*S.ratio:0;}
+function buildPours(){
+  var h='';
+  for(var i=0;i<S.pours;i++){
+    h+='<div class="pour"><div class="n">'+ic('drop')+(i+1)+'차</div><input type="number" inputmode="decimal" data-i="'+i+'" value="'+S.amt[i]+'" placeholder="g"><span class="unit">g</span><div class="tg"><button class="tb'+(S.tech[i]==='circle'?' on':'')+'" data-i="'+i+'" data-t="circle">Circle</button><button class="tb'+(S.tech[i]==='center'?' on':'')+'" data-i="'+i+'" data-t="center">Center</button></div></div>';
+  }
+  if(S.pours>0)h+='<button class="auto" id="auto">균등하게 나누기</button><div class="hint" id="diff"></div>';
+  $('pourBox').innerHTML=h;
+  Array.prototype.forEach.call($('pourBox').querySelectorAll('input'),function(el){
+    el.oninput=function(){S.amt[+el.dataset.i]=el.value;render();};
+  });
+  Array.prototype.forEach.call($('pourBox').querySelectorAll('.tb'),function(b){
+    b.onclick=function(){var i=+b.dataset.i,t=b.dataset.t;S.tech[i]=(S.tech[i]===t)?'':t;
+     Array.prototype.forEach.call(b.parentNode.children,function(o){o.classList.toggle('on',o.dataset.t===S.tech[i]);});render();};});
+  var a=$('auto');
+  if(a)a.onclick=function(){var t=total();if(!t){$('diff').textContent='비율과 커피 양을 먼저 입력해 주세요.';return;}
+    var each=Math.round(t/S.pours);
+    for(var i=0;i<S.pours;i++)S.amt[i]=String(each);
+    S.amt[S.pours-1]=String(Math.round(t-each*(S.pours-1)));buildPours();render();};
+}
+function render(){
+  Array.prototype.forEach.call($('ratio').children,function(c){c.classList.toggle('on',+c.dataset.n===S.ratio);});
+  var t=total();
+  $('water').innerHTML=t?ic('drop').replace('class="ic"','class="ic" style="width:16px;height:16px;vertical-align:-3px"')+' 총 물 양 '+Math.round(t*10)/10+'g':'';
+  var sum=0,rows='';
+  for(var i=0;i<S.pours;i++){var v=parseFloat(S.amt[i])||0;sum+=v;
+    rows+='<tr><td>'+(i+1)+'차</td><td>'+(S.amt[i]!==''?v+'g':'–')+'</td><td>'+(S.amt[i]!==''?sum+'g':'–')+'</td><td>'+TL(S.tech[i])+'</td></tr>';}
+  $('rows').innerHTML=rows||'<tr><td colspan="4" style="color:var(--muted)">물 붓는 횟수를 입력해 주세요.</td></tr>';
+  var m='';
+  if(S.ratio)m+='<span class="tag">'+ic('scale')+'1:'+S.ratio+'</span>';
+  if(S.dose!=='')m+='<span class="tag">'+ic('bean')+S.dose+'g</span>';
+  if(t)m+='<span class="tag">'+ic('drop')+Math.round(t*10)/10+'g</span>';
+  if(S.temp!=='')m+='<span class="tag">'+ic('temp')+S.temp+'°C</span>';
+  if(S.pours)m+='<span class="tag">'+ic('kettle')+S.pours+'회</span>';
+  if(S.grind!==null)m+='<span class="tag">'+ic('bean')+G[S.grind]+'μm · C40 '+GC[S.grind]+'</span>';
+  Array.prototype.forEach.call($('grind').children,function(c){c.classList.toggle('on',+c.dataset.n===S.grind);});
+  $('meta').innerHTML=m;drawLabel();
+  var d=$('diff');
+  if(d&&t&&sum){var df=Math.round((sum-t)*10)/10;d.textContent=df===0?'합계 '+sum+'g · 총 물 양과 같아요.':'합계 '+sum+'g · 총 물 양보다 '+(df>0?df+'g 많아요.':(-df)+'g 부족해요.');}
+}
+var SANS='-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif',SERIF='"Didot","Bodoni 72","Playfair Display",Georgia,serif';
+function sp(x,t,cx,y,font,gap){x.font=font;var w=0,ws=[];for(var i=0;i<t.length;i++){var m=x.measureText(t[i]).width;ws.push(m);w+=m;}w+=gap*(t.length-1);var px=cx-w/2;x.textAlign='left';for(var j=0;j<t.length;j++){x.fillText(t[j],px,y);px+=ws[j]+gap;}x.textAlign='center';}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function drawLabel(){
+ var c=$('lab'),x=c.getContext('2d'),W=900,H=1350,t=total();
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ x.strokeStyle='#dcdcdc';x.lineWidth=3;rr(x,6,6,W-12,H-12,40);x.stroke();
+ x.fillStyle='#000';x.textAlign='center';
+ sp(x,'SOWON',W/2,175,'400 120px '+SERIF,24);
+ sp(x,'COFFEE',W/2,240,'500 30px '+SANS,22);
+ sp(x,'RATIO',W/2,345,'700 26px '+SANS,12);
+ x.font='800 170px '+SANS;x.fillText(S.ratio?'1 : '+S.ratio:'-',W/2,500);
+ x.fillRect(W/2-50,545,100,4);
+ var cols=[140,330,530,740],hd=['POUR','WATER','TOTAL','STYLE'];
+ for(var k=0;k<4;k++)sp(x,hd[k],cols[k],615,'700 24px '+SANS,10);
+ var n=S.pours,top=650,bot=1020;
+ if(!n){x.font='700 40px '+SANS;x.fillText('-',W/2,820);}
+ else{var rh=Math.min(84,(bot-top)/n),fs=Math.round(rh*0.68),sum=0;
+  for(var i=0;i<n;i++){var v=parseFloat(S.amt[i]),has=S.amt[i]!==''&&!isNaN(v),y=top+i*rh+rh*0.72;if(has)sum+=v;
+   x.font='700 '+fs+'px '+SANS;
+   x.fillText(String(i+1),cols[0],y);
+   x.fillText(has?v+'g':'-',cols[1],y);
+   x.fillText(has?(Math.round(sum*10)/10)+'g':'-',cols[2],y);
+   x.font='700 '+Math.round(fs*0.72)+'px '+SANS;x.fillText(TL(S.tech[i]),cols[3],y);}}
+ x.fillStyle='#e4e4e4';x.fillRect(90,1040,W-180,2);x.fillStyle='#000';
+ var cells=[['COFFEE',S.dose!==''?S.dose+'g':'-',270,1090],['WATER',t?Math.round(t*10)/10+'g':'-',630,1090],['TEMP',S.temp!==''?S.temp+'\u00b0C':'-',270,1205],['GRIND (μm)',S.grind!==null?G[S.grind]:'-',630,1205]];
+ cells.forEach(function(e){sp(x,e[0],e[2],e[3],'700 26px '+SANS,12);x.font='800 '+(e[1].length>6?54:66)+'px '+SANS;x.fillText(e[1],e[2],e[3]+75);});
+ if(S.grind!==null){sp(x,'C40 '+GC[S.grind],630,1322,'600 30px '+SANS,4);}
+}
+$('save').onclick=function(){var c=$('lab');c.toBlob(function(b){
+  try{var f=new File([b],'sowon-recipe.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}}catch(e){}
+  $('saveimg').src=c.toDataURL('image/png');$('saveimg').style.display='block';$('savehint').style.display='block';},'image/png');};
+function TL(t){return t==='circle'?'Circle':t==='center'?'Center':'-';}
+var G=['600–700','700–800','800–900','900–1000','1000–1100'];
+var GC=['18–20','20–22','22–24','24–26','26–28'];
+G.forEach(function(g,i){var b=document.createElement('button');b.className='chip';b.textContent=g+' μm · C40 '+GC[i];b.dataset.n=i;
+ b.onclick=function(){S.grind=(S.grind===i)?null:i;render();};$('grind').appendChild(b);});
+
+var K='sowon-brew-list',rt=null;
+function getL(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){return [];}}
+function putL(a){try{localStorage.setItem(K,JSON.stringify(a));}catch(e){}}
+function ttl(o){var p=[];if(o.ratio)p.push('1:'+o.ratio);if(o.dose!=='')p.push(o.dose+'g');if(o.temp!=='')p.push(o.temp+'°C');if(o.grind!==null&&o.grind!==undefined)p.push(G[o.grind]+'μm C40 '+GC[o.grind]);if(o.pours)p.push(o.pours+'회');return p.join(' · ')||'빈 레시피';}
+function apply(o){S=JSON.parse(JSON.stringify(o));S.tech=S.tech||[];$('dose').value=S.dose;$('temp').value=S.temp;$('pours').value=S.pours||'';buildPours();render();}
+function renderList(){var a=getL(),box=$('listBox');
+ if(!a.length){box.innerHTML='<div class="hint">아직 담은 레시피가 없어요.</div>';return;}
+ box.innerHTML='';
+ a.forEach(function(o,i){var d=document.createElement('div');d.className='li';
+  d.innerHTML='<div class="lt"></div><div class="lb"><button class="tb" data-a="load">불러오기</button><button class="tb" data-a="del">삭제</button></div>';
+  d.firstChild.textContent=(i+1)+'. '+ttl(o.s);
+  d.querySelector('[data-a=load]').onclick=function(){apply(o.s);window.scrollTo(0,0);};
+  d.querySelector('[data-a=del]').onclick=function(){var l=getL();l.splice(i,1);putL(l);renderList();};
+  box.appendChild(d);});}
+function flash(b,t){var o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;setTimeout(function(){b.textContent=o;},1600);}
+$('addl').onclick=function(){var b=this;
+ if(!S.ratio&&S.dose===''&&!S.pours){flash(b,'먼저 레시피를 입력해 주세요');return;}
+ var l=getL();l.unshift({s:JSON.parse(JSON.stringify(S)),t:Date.now()});putL(l.slice(0,30));renderList();flash(b,'담았어요 ✓');};
+$('reset').onclick=function(){var b=this,L='리셋 (처음부터 다시)';
+ if(!rt){rt=setTimeout(function(){rt=null;b.textContent=L;},3000);b.textContent='정말 지울까요? 한 번 더 누르세요';return;}
+ clearTimeout(rt);rt=null;b.textContent=L;
+ apply({ratio:null,grind:null,dose:'',temp:'',pours:0,amt:[],tech:[]});
+ $('saveimg').style.display='none';$('savehint').style.display='none';window.scrollTo(0,0);};
+renderList();
+render();
+</script>
+</body>
+</html>
