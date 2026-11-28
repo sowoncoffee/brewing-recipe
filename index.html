@@ -52,6 +52,7 @@ tr:last-child td{border-bottom:0}
 .li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .lt{font-size:15px;line-height:1.4}
 .lb{display:flex;gap:6px;flex:none}
+.wide{width:100%;text-align:left;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -65,6 +66,9 @@ tr:last-child td{border-bottom:0}
 </defs></svg>
 
 <h1><svg class="ic"><use href="#i-dripper"/></svg>브루잉 레시피</h1>
+
+<h2><svg class="ic"><use href="#i-dripper"/></svg>DRIPPER · 드리퍼</h2>
+<input class="wide" id="dripper" type="text" maxlength="30" placeholder="예: V60, 칼리타 웨이브">
 
 <h2><svg class="ic"><use href="#i-scale"/></svg>RATIO · 커피 : 물</h2>
 <div class="chips" id="ratio"></div>
@@ -112,7 +116,7 @@ tr:last-child td{border-bottom:0}
 <div id="listBox"></div>
 
 <script>
-var S={ratio:null,grind:null,dose:'',temp:'',pours:0,amt:[],tech:[]};
+var S={ratio:null,grind:null,dose:'',temp:'',pours:0,amt:[],tech:[],pre:'',dripper:''};
 var $=function(i){return document.getElementById(i)};
 var ic=function(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'};
 [13,14,15,16,17,18].forEach(function(n){
@@ -120,6 +124,8 @@ var ic=function(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'};
   b.onclick=function(){S.ratio=(S.ratio===n)?null:n;render();};$('ratio').appendChild(b);
 });
 $('dose').oninput=function(){S.dose=this.value;render();};
+$('dripper').oninput=function(){S.dripper=this.value;render();};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 $('temp').oninput=function(){S.temp=this.value;render();};
 function setPours(v){v=Math.max(0,Math.min(12,v||0));S.pours=v;S.amt.length=v;S.tech.length=v;for(var i=0;i<v;i++)if(S.amt[i]===undefined)S.amt[i]='';buildPours();render();}
 $('pours').oninput=function(){setPours(parseInt(this.value));};
@@ -139,6 +145,7 @@ function buildPours(){
   Array.prototype.forEach.call($('pourBox').querySelectorAll('.tb'),function(b){
     b.onclick=function(){var i=+b.dataset.i,t=b.dataset.t;S.tech[i]=(S.tech[i]===t)?'':t;
      Array.prototype.forEach.call(b.parentNode.children,function(o){o.classList.toggle('on',o.dataset.t===S.tech[i]);});render();};});
+  
   var a=$('auto');
   if(a)a.onclick=function(){var t=total();if(!t){$('diff').textContent='비율과 커피 양을 먼저 입력해 주세요.';return;}
     var each=Math.round(t/S.pours);
@@ -151,14 +158,16 @@ function render(){
   $('water').innerHTML=t?ic('drop').replace('class="ic"','class="ic" style="width:16px;height:16px;vertical-align:-3px"')+' 총 물 양 '+Math.round(t*10)/10+'g':'';
   var sum=0,rows='';
   for(var i=0;i<S.pours;i++){var v=parseFloat(S.amt[i])||0;sum+=v;
-    rows+='<tr><td>'+(i+1)+'차</td><td>'+(S.amt[i]!==''?v+'g':'–')+'</td><td>'+(S.amt[i]!==''?sum+'g':'–')+'</td><td>'+TL(S.tech[i])+'</td></tr>';}
+    rows+='<tr><td>'+(i+1)+'차'+'</td><td>'+(S.amt[i]!==''?v+'g':'–')+'</td><td>'+(S.amt[i]!==''?sum+'g':'–')+'</td><td>'+TL(S.tech[i])+'</td></tr>';}
   $('rows').innerHTML=rows||'<tr><td colspan="4" style="color:var(--muted)">물 붓는 횟수를 입력해 주세요.</td></tr>';
   var m='';
+  if(S.dripper)m+='<span class="tag">'+ic('dripper')+esc(S.dripper)+'</span>';
   if(S.ratio)m+='<span class="tag">'+ic('scale')+'1:'+S.ratio+'</span>';
   if(S.dose!=='')m+='<span class="tag">'+ic('bean')+S.dose+'g</span>';
   if(t)m+='<span class="tag">'+ic('drop')+Math.round(t*10)/10+'g</span>';
   if(S.temp!=='')m+='<span class="tag">'+ic('temp')+S.temp+'°C</span>';
   if(S.pours)m+='<span class="tag">'+ic('kettle')+S.pours+'회</span>';
+  
   if(S.grind!==null)m+='<span class="tag">'+ic('bean')+G[S.grind]+'μm · C40 '+GC[S.grind]+'</span>';
   Array.prototype.forEach.call($('grind').children,function(c){c.classList.toggle('on',+c.dataset.n===S.grind);});
   $('meta').innerHTML=m;drawLabel();
@@ -173,22 +182,25 @@ function drawLabel(){
  x.fillStyle='#fff';x.fillRect(0,0,W,H);
  x.strokeStyle='#dcdcdc';x.lineWidth=3;rr(x,6,6,W-12,H-12,40);x.stroke();
  x.fillStyle='#000';x.textAlign='center';
- sp(x,'SOWON',W/2,175,'400 120px '+SERIF,24);
- sp(x,'COFFEE',W/2,240,'500 30px '+SANS,22);
- sp(x,'RATIO',W/2,345,'700 26px '+SANS,12);
- x.font='800 170px '+SANS;x.fillText(S.ratio?'1 : '+S.ratio:'-',W/2,500);
+ sp(x,'SOWON',W/2,150,'400 104px '+SERIF,22);
+ sp(x,'COFFEE',W/2,207,'500 27px '+SANS,20);
+ if(S.dripper){sp(x,S.dripper.toUpperCase(),W/2,300,'700 '+(S.dripper.length>16?34:46)+'px '+SANS,4);}
+ sp(x,'RATIO',W/2,372,'700 26px '+SANS,12);
+ x.font='800 128px '+SANS;x.fillText(S.ratio?'1 : '+S.ratio:'-',W/2,505);
  x.fillRect(W/2-50,545,100,4);
+ 
  var cols=[140,330,530,740],hd=['POUR','WATER','TOTAL','STYLE'];
  for(var k=0;k<4;k++)sp(x,hd[k],cols[k],615,'700 24px '+SANS,10);
  var n=S.pours,top=650,bot=1020;
  if(!n){x.font='700 40px '+SANS;x.fillText('-',W/2,820);}
- else{var rh=Math.min(84,(bot-top)/n),fs=Math.round(rh*0.68),sum=0;
-  for(var i=0;i<n;i++){var v=parseFloat(S.amt[i]),has=S.amt[i]!==''&&!isNaN(v),y=top+i*rh+rh*0.72;if(has)sum+=v;
+ else{var pe=0,pi=Math.min(2,n-1),rh=Math.min(84,(bot-top)/(n+pe)),fs=Math.round(rh*0.68),sum=0;
+  for(var i=0;i<n;i++){var v=parseFloat(S.amt[i]),has=S.amt[i]!==''&&!isNaN(v),y=top+(i+(i>pi?pe:0))*rh+rh*0.72;if(has)sum+=v;
    x.font='700 '+fs+'px '+SANS;
    x.fillText(String(i+1),cols[0],y);
    x.fillText(has?v+'g':'-',cols[1],y);
    x.fillText(has?(Math.round(sum*10)/10)+'g':'-',cols[2],y);
-   x.font='700 '+Math.round(fs*0.72)+'px '+SANS;x.fillText(TL(S.tech[i]),cols[3],y);}}
+   x.font='700 '+Math.round(fs*0.72)+'px '+SANS;x.fillText(TL(S.tech[i]),cols[3],y);
+   if(i===pi&&pe){x.fillStyle='#555';x.font='600 '+Math.max(18,Math.round(rh*0.34))+'px '+SANS;x.fillText('PRE-INFUSION '+S.pre+'s',W/2,y+rh*0.52);x.fillStyle='#000';}}}
  x.fillStyle='#e4e4e4';x.fillRect(90,1040,W-180,2);x.fillStyle='#000';
  var cells=[['COFFEE',S.dose!==''?S.dose+'g':'-',270,1090],['WATER',t?Math.round(t*10)/10+'g':'-',630,1090],['TEMP',S.temp!==''?S.temp+'\u00b0C':'-',270,1205],['GRIND (μm)',S.grind!==null?G[S.grind]:'-',630,1205]];
  cells.forEach(function(e){sp(x,e[0],e[2],e[3],'700 26px '+SANS,12);x.font='800 '+(e[1].length>6?54:66)+'px '+SANS;x.fillText(e[1],e[2],e[3]+75);});
@@ -207,8 +219,8 @@ G.forEach(function(g,i){var b=document.createElement('button');b.className='chip
 var K='sowon-brew-list',rt=null;
 function getL(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){return [];}}
 function putL(a){try{localStorage.setItem(K,JSON.stringify(a));}catch(e){}}
-function ttl(o){var p=[];if(o.ratio)p.push('1:'+o.ratio);if(o.dose!=='')p.push(o.dose+'g');if(o.temp!=='')p.push(o.temp+'°C');if(o.grind!==null&&o.grind!==undefined)p.push(G[o.grind]+'μm C40 '+GC[o.grind]);if(o.pours)p.push(o.pours+'회');return p.join(' · ')||'빈 레시피';}
-function apply(o){S=JSON.parse(JSON.stringify(o));S.tech=S.tech||[];$('dose').value=S.dose;$('temp').value=S.temp;$('pours').value=S.pours||'';buildPours();render();}
+function ttl(o){var p=[];if(o.dripper)p.push(o.dripper);if(o.ratio)p.push('1:'+o.ratio);if(o.dose!=='')p.push(o.dose+'g');if(o.temp!=='')p.push(o.temp+'°C');if(o.grind!==null&&o.grind!==undefined)p.push(G[o.grind]+'μm C40 '+GC[o.grind]);if(o.pours)p.push(o.pours+'회');return p.join(' · ')||'빈 레시피';}
+function apply(o){S=JSON.parse(JSON.stringify(o));S.tech=S.tech||[];S.pre='';if(S.dripper===undefined)S.dripper='';$('dose').value=S.dose;$('dripper').value=S.dripper;$('temp').value=S.temp;$('pours').value=S.pours||'';buildPours();render();}
 function renderList(){var a=getL(),box=$('listBox');
  if(!a.length){box.innerHTML='<div class="hint">아직 담은 레시피가 없어요.</div>';return;}
  box.innerHTML='';
@@ -225,7 +237,7 @@ $('addl').onclick=function(){var b=this;
 $('reset').onclick=function(){var b=this,L='리셋 (처음부터 다시)';
  if(!rt){rt=setTimeout(function(){rt=null;b.textContent=L;},3000);b.textContent='정말 지울까요? 한 번 더 누르세요';return;}
  clearTimeout(rt);rt=null;b.textContent=L;
- apply({ratio:null,grind:null,dose:'',temp:'',pours:0,amt:[],tech:[]});
+ apply({ratio:null,grind:null,dose:'',temp:'',pours:0,amt:[],tech:[],pre:'',dripper:''});
  $('saveimg').style.display='none';$('savehint').style.display='none';window.scrollTo(0,0);};
 renderList();
 render();
